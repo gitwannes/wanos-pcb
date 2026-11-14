@@ -1,16 +1,73 @@
 # --- file: .gitignore ---
+# Compiled from .gitignore.common (sections 1-2) + section 3 below.
+# Edit .gitignore.common for shared patterns; keep repo-only noise in section 3.
+
+# === 1. General ===
+# Secrets / env
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+ENV/
+
+# Node
+node_modules/
+
+# Logs / caches
+*.log
+.cache/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~
+.idea/
+
+# Windows / Cursor / sync junk
+*.lnk
+_tmp*
+*.bak
+
+
+# === 2. Operator common (all Wannes repos) ===
+
+# Local sync site configs (never commit LAN paths/creds)
+helpers/*-sync.config
+helpers/*-sync.config.json
+
+# Ops log staging (PC pull into git tree)
+/docs/logs
+docs/logs/
+
+# Runtime DBs (tighten in section 3 if a repo tracks a seed DB)
+*.sqlite*
+*.db
+*.db-wal
+*.db-shm
+
+# === 3. wanos-pcb ===
 
 .history
+.vscode/
 
-# KiCad (global)
+# KiCad
 *-backups/
 *-cache/
 *.kicad_prl
 fp-info-cache
 *.lck
-#auto_saved_files#
 
-# Fabrication outputs (regenerate from KiCad; keep README in fabrication/)
+# Fabrication outputs (regenerate from KiCad; keep README / templates tracked)
 projects/*/fabrication/*.gbr
 projects/*/fabrication/*.gbrjob
 projects/*/fabrication/*.drl
@@ -21,27 +78,13 @@ projects/*/fabrication/*.pos
 projects/*/fabrication/*.ipc
 projects/*/fabrication/*.pdf
 
-# WISC legacy reference (docs/reference/wisc-board/)
-# Operator archive bucket - not for git; move off-machine when convenient
+# WISC legacy reference bucket (operator local; not for git)
 docs/reference/wisc-board/_donotcommit/
 
-# OS / editor
-.DS_Store
-Thumbs.db
-*.swp
-.vscode/
-.idea/
-*.lnk
-
-# Python (optional helper scripts)
-.venv/
-__pycache__/
-*.pyc
-
-# Secrets
-.env
+# Extra secrets
 *.key
 
-# Large datasheet binaries (keep structure, ignore bulk uploads)
-#docs/reference/datasheets/*.pdf
-#!docs/reference/datasheets/README.md
+# Keep docs/todo/_archive/ in git; ignore other _archive dirs
+_archive/
+!docs/todo/_archive/
+!docs/todo/_archive/**
