@@ -4,7 +4,7 @@
 
 Ordered backlog + closed history. Specs / DoD / locks live in the lettered phase files — not here.
 
-**Last updated:** 2026-09-21 (Gate-S1 Done; S archived; Ops-Remote1 next)
+**Last updated:** 2026-11-14 (Manual: Pi cabinet ventilator output todo)
 
 ---
 
@@ -108,6 +108,9 @@ Near-term: **Ops-Remote1** (operator) → **L1** (main carrier) → gates → **
 | **Datasheet pack** | open | [`reference/datasheets/`](../reference/datasheets/README.md); `usb-c-j41.pdf` deferred |
 | **EN 60335-2-53 assumptions** | hold | Formal safety case = operator |
 | **CE / product marking** | hold | Only if scoped later |
+| **Pi cabinet ventilator output** | open | When reviewing schematic + IO assignment: add **1 extra output** for a Pi/cabinet fan if the Pi gets too warm (not plant SSR). Not Sequence yet — remind at next schematic/IO pass. |
+
+**Verbatim (2026-11-14):** just add it to documentation as todo item: when reviewing the schematic and IO assignment: add 1 extra output for a ventilator with that purpose
 
 ### Design gates
 
@@ -153,3 +156,4 @@ Near-term: **Ops-Remote1** (operator) → **L1** (main carrier) → gates → **
 | 2026-08-31 | Full triage: Sequence gates Ops2/3, Manual backlog |
 | 2026-09-01 | R1/R2/Ops1/S1 Done; R → `_archive/` |
 | 2026-09-21 | Gate-S1 Done (Wannes); S → `_archive/`; Sequence **Ops-Remote1** then **L1** |
+| 2026-11-14 | Manual: Pi cabinet ventilator output (schematic/IO review remind; not Sequence) |

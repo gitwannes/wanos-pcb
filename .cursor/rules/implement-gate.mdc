@@ -1,37 +1,29 @@
 ---
-description: No KiCad/schematic edits unless the operator explicitly commands implement/ship/patch
+description: Repo delta — KiCad/fab product; universal gate is User Rule Collaboration
 alwaysApply: true
 ---
 
-# Implement gate (hard rule)
+<!-- --- file: .cursor/rules/implement-gate.mdc --- -->
 
-**Do not edit KiCad projects, schematic/PCB sources, or fabrication exports** unless the operator **explicitly** commands implementation in that turn or a prior turn they have not revoked.
+# Implement gate (repo delta)
 
-## Commands that authorize design work
+Universal authorize / Plan-UI / undo / git gates: User Rule **Collaboration standards** (and **Git — operator only**). Those win.
 
-Only these (or clear equivalents in the same message):
+Authorize design edits only with operator chat verbs **`implement`** or **`patch`**. Plan cards / attached plans do not count.
 
-- `implement`
-- `ship`
-- `patch`
-- `fix` / `bugfix` when clearly directed at the board design
+## Product in this repo
 
-## Does NOT authorize design edits
+Do not edit until authorized above:
 
-- `triage`, `kickoff`, analysis, Q&A, "no code", "no design"
-- Locked spec, kickoff answers, "this is fine"
-- Pipeline / phase markdown updates during triage or kickoff (those flows have their own rules)
+- KiCad projects, schematic/PCB sources
+- Fabrication exports and related board design artifacts
 
-## Pipeline docs
+## Pipeline docs (this repo)
 
-- **triage** / **kickoff**: may edit `docs/todo/*` only — no KiCad project edits.
-- **implement** / **ship** / **patch**: KiCad + fab outputs allowed; pipeline close-out when ship/DoD says so.
+- **triage** / **kickoff**: may edit `docs/todo/*` only — no KiCad/fab edits.
+- **implement** / **patch**: KiCad + fab outputs allowed; pipeline close-out when ship/DoD says so (`ship` is docs/close-out language, not a design authorize verb).
 - Phase close-out: move Done `docs/todo/phase*.md` → `docs/todo/_archive/` — [`.cursor/rules/phase-archive.mdc`](phase-archive.mdc).
 
 ## When unsure
 
-Stop and ask: **triage**, **kickoff**, or **implement**? Do not start schematic or layout work without a kickoff lock on **R1** (architecture) or the relevant phase.
-
-## Conflicts
-
-User Rule **Collaboration standards** wins. This rule makes the implement gate explicit for wanos-pcb.
+Stop and ask: **triage**, **kickoff**, **implement**, or **patch**? Do not start schematic or layout work without a kickoff lock on the relevant phase.
