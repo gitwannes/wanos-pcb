@@ -53,10 +53,23 @@ Full backlog → [`docs/todo/pipeline.md`](docs/todo/pipeline.md).
 
 ---
 
+## Architecture set
+
+The architecture for this repo is these three docs:
+
+| Doc | Role |
+|---|---|
+| [`docs/board-spec.md`](docs/board-spec.md) | Electrical spec for **wanos-pcb-v1** (canonical) |
+| [`docs/board-overview.md`](docs/board-overview.md) | System overview: what the carrier provides and how it replaces the WISC setup |
+| [`docs/gpio-interface.md`](docs/gpio-interface.md) | Pi BCM map and software strategy for **wanos-pcb-v1** |
+
+---
+
 ## Quick links
 
 | Doc | Purpose |
 |---|---|
+| [`docs/board-overview.md`](docs/board-overview.md) | **wanos-pcb-v1** system overview |
 | [`docs/board-spec.md`](docs/board-spec.md) | **wanos-pcb-v1** specification |
 | [`docs/remotepcb.md`](docs/remotepcb.md) | **wanos-remote** plant module |
 | [`docs/gpio-interface.md`](docs/gpio-interface.md) | Pi BCM + software strategy (**wanos-pcb-v1**) |
